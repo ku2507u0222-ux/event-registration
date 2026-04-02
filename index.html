@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Karnavati University Event Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('https://static.vecteezy.com/system/resources/thumbnails/019/785/760/small/gradeint-background-blue-abstract-free-vector.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: 80px auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.2);
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSK1R_5rhlEXsFxTl85UZf_yCLsiNuAj2k8KA&s" alt="Karnavati University">
+
+    <h2>Event Registration</h2>
+
+    <form id="form">
+        <label>KUID:</label>
+        <input type="text" name="kuid" required>
+
+        <label>Password:</label>
+        <input type="password" name="password" required>
+
+        <label>Select Event:</label>
+        <select name="event" required>
+            <option value="">--Select Event--</option>
+            <option value="hackathon">Hackathon</option>
+            <option value="ariro">Ariro</option>
+            <option value="sih">SIH</option>
+            <option value="Ai Hackathon">Ai Hackathon</option>
+        </select>
+
+        <button type="submit">Submit</button>
+    </form>
+
+</div>
+
+<!-- 🔥 Firebase Script -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// 👉 Replace with your Firebase config
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "XXXX",
+  appId: "XXXX"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// Form Submit
+document.getElementById("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const data = {
+        kuid: this.kuid.value,
+        password: this.password.value,
+        event: this.event.value
+    };
+
+    fetch("http://127.0.0.1:5000/submit", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(() => {
+        alert("✅ Submitted");
+        this.reset();
+    })
+    .catch(err => {
+        alert("❌ Error: " + err);
+    });
+});
+</script>
+
+</body>
+</html>
